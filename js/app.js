@@ -34,6 +34,23 @@ window.openAwardTab = function() {
   if (regSec) regSec.scrollIntoView({ behavior: 'smooth' });
 };
 
+window.copyUpiId = function() {
+  const upiId = '9425126644@psbpay';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(upiId).then(() => {
+      const btn = document.getElementById('btnCopyUpi');
+      if (btn) {
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy'; }, 2000);
+      }
+    }).catch(() => {
+      prompt('Copy UPI ID:', upiId);
+    });
+  } else {
+    prompt('Copy UPI ID:', upiId);
+  }
+};
+
 window.resetConferenceForm = function() {
   const form = document.getElementById('confForm');
   const successBox = document.getElementById('confSuccessBox');
@@ -171,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const inst = document.getElementById('confInst') ? document.getElementById('confInst').value.trim() : '';
       const profession = document.getElementById('confProfession').value.trim();
       const category = document.getElementById('confCategory').value;
+      const utr = document.getElementById('confUtr') ? document.getElementById('confUtr').value.trim() : '';
       const notes = document.getElementById('confNotes') ? document.getElementById('confNotes').value.trim() : '';
 
       let valid = true;
@@ -233,9 +251,11 @@ document.addEventListener('DOMContentLoaded', () => {
         role: sanitize(profession),
         category: sanitize(category),
         'Participation Category': sanitize(category),
+        utr: sanitize(utr),
+        'UPI Transaction / UTR': sanitize(utr),
         additionalInfo: sanitize(notes),
         'Additional Information': sanitize(notes),
-        reason: sanitize(`Conference Attendance: ${category}. Notes: ${notes}`)
+        reason: sanitize(`Conference Attendance: ${category}. UTR: ${utr || 'N/A'}. Notes: ${notes}`)
       };
 
       // 1. Store in localStorage as persistent backup

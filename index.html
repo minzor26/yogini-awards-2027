@@ -1640,6 +1640,291 @@ textarea.form-ctrl { min-height: 85px; }
   }
 }
 
+/* Conference Registration Fee Structure & Official Payment Styles */
+.conf-fees-section {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  margin-bottom: 2.25rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+.conf-fees-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.conf-fees-badge {
+  display: inline-block;
+  background: rgba(217, 166, 46, 0.15);
+  color: var(--maroon);
+  border: 1px solid var(--gold);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+.conf-fees-title {
+  color: var(--maroon);
+  font-size: 1.5rem;
+  margin-bottom: 0.35rem;
+}
+.conf-fees-sub {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.fee-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+.fee-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.15rem;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+.fee-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(140, 0, 61, 0.1);
+}
+.fee-card.featured {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #fffcf5 0%, #ffffff 100%);
+  box-shadow: 0 6px 18px rgba(217, 166, 46, 0.16);
+}
+.fee-featured-tag {
+  position: absolute;
+  top: -11px;
+  right: 12px;
+  background: var(--maroon);
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+}
+.fee-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--maroon);
+  background: var(--ivory);
+  padding: 0.18rem 0.5rem;
+  border-radius: 5px;
+  margin-bottom: 0.45rem;
+  align-self: flex-start;
+  border: 1px solid rgba(140, 0, 61, 0.15);
+}
+.fee-card-title {
+  font-size: 1.15rem;
+  color: var(--maroon);
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+.fee-price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--forest);
+  font-family: 'Outfit', sans-serif;
+  line-height: 1;
+  margin: 0.35rem 0 0.2rem 0;
+}
+.fee-currency {
+  font-size: 1.3rem;
+  font-weight: 700;
+  vertical-align: top;
+  margin-right: 2px;
+}
+.fee-period {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.fee-card-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 0.55rem;
+}
+.fee-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex-grow: 1;
+}
+.fee-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  color: var(--text);
+}
+.fee-check {
+  color: #0d8a43;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.fee-note-item {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+  font-size: 0.75rem !important;
+  color: var(--text-muted) !important;
+}
+
+.fee-payment-wrap {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.fee-info-box {
+  background: var(--ivory);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fee-qr-box {
+  background: #ffffff;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.15rem;
+  text-align: center;
+  box-shadow: 0 4px 18px rgba(217, 166, 46, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.fee-qr-badge {
+  display: inline-block;
+  background: var(--maroon);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.3rem;
+}
+.fee-qr-img-wrap {
+  background: #ffffff;
+  padding: 0.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin: 0.65rem 0;
+  display: inline-block;
+}
+.fee-qr-img {
+  max-width: 175px;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+.fee-upi-id-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.65rem;
+  margin-bottom: 0.55rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+.fee-upi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--maroon);
+}
+.fee-upi-code {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--dark);
+  letter-spacing: 0.02em;
+}
+.btn-copy-upi {
+  background: var(--gold);
+  color: #1A0D14;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+.btn-copy-upi:hover {
+  background: var(--maroon);
+  color: #ffffff;
+}
+.fee-bank-details {
+  font-size: 0.8rem;
+  color: var(--text);
+  line-height: 1.45;
+  text-align: left;
+  background: #faf7f2;
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .fee-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .fee-payment-wrap {
+    grid-template-columns: 1fr;
+  }
+  .fee-qr-img {
+    max-width: 185px;
+  }
+}
+@media (max-width: 580px) {
+  .conf-fees-section {
+    padding: 1.25rem 0.85rem;
+  }
+  .fee-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .fee-price {
+    font-size: 1.75rem;
+  }
+}
+
+
 </style>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -2654,10 +2939,146 @@ textarea.form-ctrl { min-height: 85px; }
 
         <!-- CONFERENCE ATTENDANCE FORM -->
         <div id="confFormWrap">
-          <div style="text-align:center; margin-bottom: 2rem;">
-            <h3 style="color:var(--maroon); font-size:1.5rem; margin-bottom:0.4rem;">Conference Attendance Registration</h3>
-            <p style="color:var(--text-muted); font-size:0.92rem; max-width:620px; margin:0 auto;">
-              Open for Students, Speakers, Delegates, Yoga Professionals, Guests and Attendees. Both forms securely save records to the official event database.
+          
+          <!-- Conference Registration Fees & Payment Options Section -->
+          <div class="conf-fees-section">
+            <div class="conf-fees-header">
+              <span class="conf-fees-badge">Registration &amp; Accommodation Details</span>
+              <h3 class="conf-fees-title">Conference Registration Fee Structure</h3>
+              <p class="conf-fees-sub">
+                7th International Yogini Awards &amp; Conference 2027 • South Sikkim (29 Jan – 1 Feb 2027)
+              </p>
+            </div>
+
+            <!-- 3 Fee Cards Grid -->
+            <div class="fee-cards-grid">
+              <!-- Card 1: Non-Yogini Members -->
+              <div class="fee-card">
+                <div class="fee-badge">Category 1</div>
+                <h4 class="fee-card-title">Non-Yogini Members</h4>
+                <div class="fee-price">
+                  <span class="fee-currency">₹</span>2,500<span class="fee-period">/-</span>
+                </div>
+                <p class="fee-card-sub">Open for all delegates &amp; participants</p>
+                <ul class="fee-list">
+                  <li><span class="fee-check">✓</span> <strong>Complimentary Accommodation</strong></li>
+                  <li><span class="fee-check">✓</span> <strong>Lunch &amp; Dinner for 2 Days</strong></li>
+                  <li><span class="fee-check">✓</span> Welcome Goody Bag</li>
+                  <li><span class="fee-check">✓</span> Participant ID Card</li>
+                  <li><span class="fee-check">✓</span> Conference Souvenir</li>
+                  <li><span class="fee-check">✓</span> Notepad &amp; Pen</li>
+                </ul>
+              </div>
+
+              <!-- Card 2: Yogini Members (Featured) -->
+              <div class="fee-card featured">
+                <div class="fee-featured-tag">Special Member Rate</div>
+                <div class="fee-badge">Category 2</div>
+                <h4 class="fee-card-title">Yogini Members</h4>
+                <div class="fee-price">
+                  <span class="fee-currency">₹</span>1,000<span class="fee-period">/-</span>
+                </div>
+                <p class="fee-card-sub">For registered Bharatiya Yogini Sangh members</p>
+                <ul class="fee-list">
+                  <li><span class="fee-check">✓</span> <strong>Complimentary Accommodation</strong></li>
+                  <li><span class="fee-check">✓</span> <strong>Lunch &amp; Dinner for 2 Days</strong></li>
+                  <li><span class="fee-check">✓</span> Welcome Goody Bag</li>
+                  <li><span class="fee-check">✓</span> Participant ID Card</li>
+                  <li><span class="fee-check">✓</span> Conference Souvenir</li>
+                  <li><span class="fee-check">✓</span> Notepad &amp; Pen</li>
+                </ul>
+              </div>
+
+              <!-- Card 3: Students -->
+              <div class="fee-card">
+                <div class="fee-badge">Category 3</div>
+                <h4 class="fee-card-title">Students</h4>
+                <div class="fee-price">
+                  <span class="fee-currency">₹</span>500<span class="fee-period">/-</span>
+                </div>
+                <p class="fee-card-sub">One-day participation pass</p>
+                <ul class="fee-list">
+                  <li><span class="fee-check">✓</span> <strong>One-Day Participation</strong></li>
+                  <li><span class="fee-check">✓</span> <strong>Lunch for 1 Day</strong></li>
+                  <li><span class="fee-check">✓</span> Welcome Goody Bag</li>
+                  <li><span class="fee-check">✓</span> Participant ID Card</li>
+                  <li><span class="fee-check">✓</span> Conference Souvenir</li>
+                  <li><span class="fee-check">✓</span> Notepad &amp; Pen</li>
+                  <li class="fee-note-item"><span class="fee-info">ℹ️</span> <em>Accommodation not provided (need-based complementary dormitory on request)</em></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Payment Barcode & Policy Box -->
+            <div class="fee-payment-wrap">
+              <!-- Left Box: Important Information & Exclusions -->
+              <div class="fee-info-box">
+                <div>
+                  <h4 style="color:var(--maroon); font-size:1.15rem; margin-bottom:0.75rem; display:flex; align-items:center; gap:0.5rem;">
+                    <span>📋</span> Important Registration Information
+                  </h4>
+
+                  <div style="margin-bottom:0.75rem;">
+                    <strong style="color:var(--maroon); display:block; font-size:0.88rem;">📅 Last Date of Registration:</strong>
+                    <span style="font-weight:700; color:#b32400; font-size:1.02rem;">30th November 2026</span>
+                  </div>
+
+                  <div style="margin-bottom:0.75rem;">
+                    <strong style="color:var(--maroon); display:block; font-size:0.88rem;">🏨 Accommodation Policy:</strong>
+                    <p style="font-size:0.84rem; color:var(--text); line-height:1.45; margin-top:2px;">
+                      Complimentary accommodation is provided to all registered <strong>Non-Yogini &amp; Yogini Members</strong> (Cat 1 &amp; 2). Student participation (Cat 3) is 1-day without accommodation (dormitory on need basis). Stay is free for <strong>Awardee Yoginis</strong>.
+                    </p>
+                  </div>
+
+                  <div style="margin-bottom:0.75rem;">
+                    <strong style="color:var(--maroon); display:block; font-size:0.88rem;">🚫 Exclusions (Not Included in Registration Fee):</strong>
+                    <p style="font-size:0.84rem; color:var(--text); line-height:1.45; margin-top:2px;">
+                      Travel expenses (airfare, train, bus), local transit, and optional Sikkim/Gangtok sightseeing tours are <strong>not included</strong> and must be borne separately. Tour expenses will be shared after registration (optional).
+                    </p>
+                  </div>
+                </div>
+
+                <div style="font-size:0.8rem; color:var(--text-muted); border-top:1px dashed var(--border); padding-top:0.6rem; margin-top:0.5rem;">
+                  Organising Committee: <strong>Indian Yogini Association (Bharatiya Yogini Sangh)</strong>
+                </div>
+              </div>
+
+              <!-- Right Box: Official UPI Barcode & Payment Details -->
+              <div class="fee-qr-box">
+                <div class="fee-qr-header">
+                  <span class="fee-qr-badge">Official Event Payment</span>
+                  <h4 style="color:var(--maroon); font-size:1.15rem; margin-bottom:0.2rem;">Scan &amp; Pay via UPI</h4>
+                  <p style="font-size:0.78rem; color:var(--text-muted);">GPay • PhonePe • Paytm • BHIM • Any UPI App</p>
+                </div>
+
+                <div class="fee-qr-img-wrap">
+                  <img src="assets/images/payment-qr.jpg" alt="Punjab &amp; Sind Bank UPI Barcode - 9425126644@psbpay" class="fee-qr-img">
+                </div>
+
+                <div class="fee-upi-id-row">
+                  <span class="fee-upi-label">UPI ID:</span>
+                  <code class="fee-upi-code" id="upiIdVal">9425126644@psbpay</code>
+                  <button type="button" class="btn-copy-upi" id="btnCopyUpi" onclick="copyUpiId()" title="Copy UPI ID">
+                    📋 Copy
+                  </button>
+                </div>
+
+                <div class="fee-bank-details">
+                  <div><strong>Bank:</strong> Punjab &amp; Sind Bank</div>
+                  <div><strong>Account Name:</strong> Vindhya Shiksha Prachar</div>
+                  <div><strong>Helpline:</strong> <a href="tel:9425126644" style="color:var(--maroon); font-weight:700;">+91 9425126644</a> (Call &amp; WhatsApp) &bull; <a href="tel:7999339467" style="color:var(--maroon); font-weight:700;">7999339467</a></div>
+                </div>
+                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:0.4rem; text-align:center;">
+                  <em>Keep your 12-digit UPI UTR / Transaction Reference ID handy to enter in the registration form below.</em>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:center; margin-bottom: 1.75rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <h3 style="color:var(--maroon); font-size:1.4rem; margin-bottom:0.35rem;">Delegate Registration Form</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem; max-width:620px; margin:0 auto;">
+              Open for Non-Yogini Members, Yogini Members, Students, Speakers, and Delegates. All submissions are saved securely to the official event database.
             </p>
           </div>
 
@@ -2708,14 +3129,19 @@ textarea.form-ctrl { min-height: 85px; }
                 <label>Participation Category *</label>
                 <select id="confCategory" class="form-ctrl" required>
                   <option value="">-- Select Participation Category --</option>
-                  <option value="Student">Student</option>
-                  <option value="Speaker">Speaker</option>
-                  <option value="Delegate">Delegate</option>
-                  <option value="Yoga Professional">Yoga Professional</option>
-                  <option value="Guest">Guest</option>
-                  <option value="Other">Other</option>
+                  <option value="Non-Yogini Member (₹2,500)">Category 1: Non-Yogini Member — ₹2,500/- (Includes Stay &amp; Meals)</option>
+                  <option value="Yogini Member (₹1,000)">Category 2: Yogini Member — ₹1,000/- (Includes Stay &amp; Meals)</option>
+                  <option value="Student (₹500)">Category 3: Student — ₹500/- (1-Day Pass &amp; Lunch Included)</option>
+                  <option value="Awardee Yogini (Complimentary)">Awardee Yogini (Complimentary Attendance)</option>
+                  <option value="Speaker / Dignitary">Speaker / Dignitary / Invited Guest</option>
+                  <option value="Other">Other Attendee</option>
                 </select>
                 <div class="err-msg" id="err-confCategory"></div>
+              </div>
+
+              <div class="form-group form-full">
+                <label>UPI Transaction / UTR Number (Optional - if paid via QR code)</label>
+                <input type="text" id="confUtr" class="form-ctrl" placeholder="e.g. 12-digit UTR or Transaction ID">
               </div>
 
               <div class="form-group form-full">
