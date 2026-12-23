@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Your Homestay with Yogini Homes | Indian Yogini Association</title>
+  <meta name="description" content="Become a Yogini Home Partner. Register your homestay with Indian Yogini Association using the official online Yogini Home Stay &amp; Collaboration Form.">
+  <link rel="icon" type="image/png" href="assets/images/yogini-logo.png">
+
+  <!-- Google Fonts matching existing Yogini website -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/yogini-homes.css">
+</head>
+<body>
+
+  <!-- Top Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-flex">
+      <span>🌿 Healing Villages Initiative &bull; Indian Yogini Association</span>
+      <span>📞 +91 94795 15766 &bull; +91 79993 39467 &bull; <a href="mailto:yoginilata68@gmail.com" style="text-decoration:underline;">yoginilata68@gmail.com</a></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-flex">
+      <div class="nav-brand">
+        <a href="index.html">
+          <img src="assets/images/yogini-logo.png" alt="Indian Yogini Association Logo" class="nav-logo-yogini">
+          <div>
+            <div class="nav-title">Indian Yogini Association</div>
+            <div class="nav-sub">Yogini Homes Initiative</div>
+          </div>
+        </a>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Main Site</a></li>
+          <li><a href="#overview">About Yogini Homes</a></li>
+          <li><a href="#criteria">Stay Criteria</a></li>
+          <li><a href="#homestay-form">Registration Form</a></li>
+          <li><a href="#qr-code">QR Code</a></li>
+          <li><a href="assets/docs/Yogini-Home-Stay-form.pdf" target="_blank" rel="noopener noreferrer">Official PDF</a></li>
+          <li><a href="yogini-homes-admin.html">Admin Portal</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:0.75rem; flex-shrink:0;">
+        <a href="#homestay-form" class="btn btn-gold nav-cta-btn" style="padding: 0.45rem 1.05rem; font-size: 0.82rem;">Register Now</a>
+        <button class="menu-toggle" id="yhMenuToggle" aria-label="Open Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu" id="yhMobileMenu">
+    <div class="mobile-drawer-header">
+      <div style="display:flex; align-items:center; gap:0.65rem;">
+        <img src="assets/images/yogini-logo.png" alt="Indian Yogini Association Logo" style="width:42px; height:42px; min-width:42px; flex-shrink:0; object-fit:contain;">
+        <div>
+          <div style="color:#fff; font-weight:700; font-size:0.92rem; line-height:1.2;">Yogini Homes</div>
+          <div style="color:var(--gold-light); font-size:0.7rem; text-transform:uppercase;">Indian Yogini Association</div>
+        </div>
+      </div>
+      <button class="menu-close" id="yhMenuClose" aria-label="Close Menu">&times;</button>
+    </div>
+    <a href="index.html" class="m-link">&larr; Main Event Website</a>
+    <a href="#overview" class="m-link">About Yogini Homes</a>
+    <a href="#criteria" class="m-link">Stay Home Criteria</a>
+    <a href="#homestay-form" class="m-link">Online Registration Form</a>
+    <a href="#qr-code" class="m-link">Scan QR Code</a>
+    <a href="assets/docs/Yogini-Home-Stay-form.pdf" target="_blank" rel="noopener noreferrer" class="m-link">Download Official PDF</a>
+    <a href="yogini-homes-admin.html" class="m-link">Admin Dashboard</a>
+    <a href="#homestay-form" class="btn btn-gold m-link" style="margin-top:1rem; text-align:center;">Register Now</a>
+  </div>
+
+  <!-- 1. Full-Width Hero Banner -->
+  <section class="yh-hero" id="top">
+    <div class="container">
+      <div class="yh-hero-inner">
+        <span class="yh-hero-badge">🌿 Register Your Homestay with Yogini Homes</span>
+        <h1 class="yh-hero-title">Become a <span>Yogini Home</span> Partner</h1>
+        <p class="yh-hero-sub">
+          Register your homestay and become part of the Yogini Homes community.
+        </p>
+
+        <div class="yh-hero-pills">
+          <span class="yh-hero-pill">🧘 Yoga &amp; Meditation Retreats</span>
+          <span class="yh-hero-pill">🛡️ Safe for Solo Women Travelers</span>
+          <span class="yh-hero-pill">🇮🇳 Pan-India Healing Villages Network</span>
+        </div>
+
+        <div class="yh-hero-actions">
+          <a href="#homestay-form" class="btn btn-gold" style="padding: 0.9rem 2rem; font-size: 1rem;">
+            Register Now &darr;
+          </a>
+          <a href="assets/docs/Yogini-Home-Stay-form.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            📄 View Original PDF Form
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview & Stay Home Criteria (from yoginiindia.com/index.php/yogini-homes/) -->
+  <section class="section bg-ivory yh-intro-section" id="overview">
+    <div class="container">
+      <div class="yh-intro-grid">
+        <div>
+          <span class="eyebrow">THE HEALING VILLAGES INITIATIVE</span>
+          <h2 class="sec-title">Embracing Wellness &amp; Spirituality in India&rsquo;s Healing Villages</h2>
+          <p class="yh-lead">
+            &ldquo;Yoginistays&rdquo; is a curated concept of homestays by the <strong>Indian Yogini Association</strong> that embodies the essence of Indian yoga, meditation, and spirituality. Nestled in the serene landscapes of rural India and the Himalayas, these special-interest homestays offer safe, tranquil retreats for spiritual seekers and solo women travelers.
+          </p>
+          <p class="yh-lead" style="margin-bottom: 1.5rem;">
+            Whether you are planning a <strong>new Yogini House</strong>, renovating your <strong>own house</strong>, or operating an <strong>already running homestay</strong>, partner with us to promote sustainable tourism, rural empowerment, and holistic well-being.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <a href="#homestay-form" class="btn btn-maroon">Start Your Registration &rarr;</a>
+            <a href="#qr-code" class="btn btn-outline" style="color:var(--maroon); border-color:var(--maroon);">Get Scannable QR Code</a>
+          </div>
+        </div>
+
+        <div class="yh-photo-stack">
+          <div class="yh-photo-main">
+            <img src="assets/images/yogini-homes-veranda.jpg" alt="Serene Yogini Home wooden veranda overlooking lush green hills with yoga mat and herbal tea">
+          </div>
+          <div class="yh-photo-row">
+            <div class="yh-photo-secondary">
+              <img src="assets/images/yoginistays-community.jpg" alt="Guests enjoying warm hospitality at a Yogini Stay homestay">
+            </div>
+            <div class="yh-ys-logo-card">
+              <img src="assets/images/yoginistays-logo.jpg" alt="Yoginistays Official Emblem">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Official Stay Home Criteria -->
+      <div id="criteria" style="padding-top: 1.5rem;">
+        <div class="yh-criteria-grid">
+          <div class="yh-criteria-card">
+            <span class="yh-crit-num">01</span>
+            <h4>Spiritual Destination</h4>
+            <p>India is renowned as a land of spiritual awakening, attracting global travelers seeking peace, self-discovery, and inner strength.</p>
+          </div>
+          <div class="yh-criteria-card">
+            <span class="yh-crit-num">02</span>
+            <h4>Yoga &amp; Meditation Focus</h4>
+            <p>Many travelers come specifically to practice yoga and meditation in serene, natural settings.</p>
+          </div>
+          <div class="yh-criteria-card">
+            <span class="yh-crit-num">03</span>
+            <h4>Female Travelers Rising</h4>
+            <p>Growing trend of women traveling solo or in groups for spiritual journeys, seeking safe and pure environments.</p>
+          </div>
+          <div class="yh-criteria-card">
+            <span class="yh-crit-num">04</span>
+            <h4>Pan-India Presence</h4>
+            <p>Across spiritual and scenic regions of the Himalayas, North-East, Central &amp; South India.</p>
+          </div>
+          <div class="yh-criteria-card">
+            <span class="yh-crit-num">05</span>
+            <h4>Comfort &amp; Safety</h4>
+            <p>Providing comfortable, peaceful, and safe stays for spiritual and wellness travelers.</p>
+          </div>
+        </div>
+
+        <div class="yh-regions-bar">
+          <span class="yh-regions-label">📍 Active Regions:</span>
+          <span class="yh-region-chip">Punding (Kalimpong)</span>
+          <span class="yh-region-chip">Jalpaiguri (WB)</span>
+          <span class="yh-region-chip">Yangyang (Sikkim)</span>
+          <span class="yh-region-chip">Chamba (HP)</span>
+          <span class="yh-region-chip">Darjeeling (WB)</span>
+          <span class="yh-region-chip">Lokchao (Manipur)</span>
+          <span class="yh-region-chip">Roing (Arunachal)</span>
+          <span class="yh-region-chip">Seppa (Arunachal)</span>
+          <span class="yh-region-chip">Maheshwar (MP)</span>
+          <span class="yh-region-chip">Wayanad (Kerala)</span>
+          <span class="yh-region-chip">Siliguri (WB)</span>
+          <span class="yh-region-chip">All Himalaya Range</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Official PDF-Based Homestay Registration Form -->
+  <section class="section yh-form-section" id="homestay-form">
+    <div class="container">
+      <div class="sec-header">
+        <span class="eyebrow">OFFICIAL ONLINE APPLICATION</span>
+        <h2 class="sec-title">Yogini Home Stay &amp; Collaboration Form</h2>
+        <p class="sec-sub">Every field below matches the official Indian Yogini Association PDF application form. Fields marked with <span style="color:#c62828; font-weight:700;">*</span> are required.</p>
+      </div>
+
+      <!-- Reference PDF Bar -->
+      <div class="yh-pdf-bar">
+        <div class="yh-pdf-bar-text">
+          <div class="yh-pdf-icon">📄</div>
+          <div>
+            <strong>Primary Reference Document:</strong> Official <em>Yogini Home Stay &amp; Collaboration Form</em> (PDF)
+            <div style="font-size:0.78rem; color:var(--text-muted);">Prefer filling offline? You can also download and review the original 2-page PDF form.</div>
+          </div>
+        </div>
+        <a href="assets/docs/Yogini-Home-Stay-form.pdf" download="Yogini-Home-Stay-form.pdf" class="btn btn-outline" style="color:var(--maroon); border-color:var(--maroon); padding:0.5rem 1.15rem; font-size:0.82rem;">
+          &darr; Download Original PDF
+        </a>
+      </div>
+
+      <div class="yh-form-card">
+        <div class="yh-form-head">
+          <img src="assets/images/yogini-logo.png" alt="Indian Yogini Association">
+          <div>
+            <h3>Yogini Home Stay &amp; Collaboration Form</h3>
+            <p>Indian Yogini Association &bull; Official Partner Registration</p>
+          </div>
+        </div>
+
+        <div class="yh-form-body">
+          <!-- Quick Jump Section Links -->
+          <div class="yh-progress-nav no-print" aria-label="Form Sections">
+            <a href="#sec-applicant" class="yh-progress-pill">1. Applicant &amp; RN</a>
+            <a href="#sec-contact" class="yh-progress-pill">2. Address &amp; Contact</a>
+            <a href="#sec-profile" class="yh-progress-pill">3. Profile &amp; Involvement</a>
+            <a href="#sec-docs" class="yh-progress-pill">4. Documents &amp; Photos</a>
+            <a href="#sec-sign" class="yh-progress-pill">5. Remarks &amp; Signature</a>
+          </div>
+
+          <!-- Global Validation Alert -->
+          <div id="yhErrorBanner" class="yh-alert yh-alert-error" role="alert">
+            <span>⚠️</span>
+            <span id="yhErrorBannerText">Please review and complete the highlighted required fields below.</span>
+          </div>
+
+          <form id="yoginiHomeForm" novalidate>
+
+            <!-- SECTION 1: Applicant / Organization Identity (PDF Items 1 & 2) -->
+            <div class="yh-section-block" id="sec-applicant">
+              <div class="yh-sec-title">
+                <div class="yh-sec-num">01</div>
+                <div>
+                  <h4>Applicant / Organization Details</h4>
+                  <span class="yh-sec-desc">Official PDF items 1 &amp; 2</span>
+                </div>
+              </div>
+
+              <div class="yh-grid">
+                <div class="yh-field yh-field-full">
+                  <label class="yh-label" for="applicantName">
+                    <span class="yh-qnum">1.</span> Name of the Person / Organization <span class="yh-req">*</span>
+                  </label>
+                  <input type="text" id="applicantName" name="applicantName" class="yh-input" placeholder="Enter your full name or registered organization name" required>
+                  <span class="yh-err" id="err-applicantName"></span>
+                </div>
+
+                <div class="yh-field yh-field-full">
+                  <label class="yh-label" for="registrationNumber">
+                    <span class="yh-qnum">2.</span> IYA RN / Organization RN (Registration Number) <span class="yh-opt">(Optional if applying as an individual / new host)</span>
+                  </label>
+                  <input type="text" id="registrationNumber" name="registrationNumber" class="yh-input" placeholder="e.g. IYA/2027/XXXX or Trust / Society / Homestay RN (leave blank if N/A)">
+                  <span class="yh-hint">Provide your Indian Yogini Association or organization registration number if available.</span>
+                  <span class="yh-err" id="err-registrationNumber"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 2: Address & Contact Details (PDF Items 3, 4, 5 & 6) -->
+            <div class="yh-section-block" id="sec-contact">
+              <div class="yh-sec-title">
+                <div class="yh-sec-num">02</div>
+                <div>
+                  <h4>Address &amp; Contact Information</h4>
+                  <span class="yh-sec-desc">Official PDF items 3, 4, 5 &amp; 6</span>
+                </div>
+              </div>
+
+              <div class="yh-grid">
+                <div class="yh-field yh-field-full">
+                  <label class="yh-label" for="address">
+                    <span class="yh-qnum">3.</span> Address (with Pincode) <span class="yh-req">*</span>
+                  </label>
+                  <textarea id="address" name="address" class="yh-textarea" style="min-height:84px;" placeholder="House / Building Name, Street / Village, Post Office, District, State" required></textarea>
+                  <span class="yh-err" id="err-address"></span>
+                </div>
+
+                <div class="yh-field">
+                  <label class="yh-label" for="pincode">
+                    Pincode <span class="yh-req">*</span>
+                  </label>
+                  <input type="text" id="pincode" name="pincode" class="yh-input" inputmode="numeric" maxlength="10" placeholder="e.g. 737139" required>
+                  <span class="yh-err" id="err-pincode"></span>
+                </div>
+
+                <div class="yh-field">
+                  <label class="yh-label" for="contactNumber">
+                    <span class="yh-qnum">4.</span> Contact Number <span class="yh-req">*</span>
+                  </label>
+                  <input type="tel" id="contactNumber" name="contactNumber" class="yh-input" placeholder="e.g. +91 98765 43210" required>
+                  <span class="yh-err" id="err-contactNumber"></span>
+                </div>
+
+                <div class="yh-field">
+                  <label class="yh-label" for="email">
+                    <span class="yh-qnum">5.</span> Email ID <span class="yh-req">*</span>
+                  </label>
+                  <input type="email" id="email" name="email" class="yh-input" placeholder="e.g. yourname@example.com" required>
+                  <span class="yh-hint">A confirmation email will be sent to this address after submission.</span>
+                  <span class="yh-err" id="err-email"></span>
+                </div>
+
+                <div class="yh-field">
+                  <label class="yh-label" for="socialMedia">
+                    <span class="yh-qnum">6.</span> Social Media Links <span class="yh-opt">(if any)</span>
+                  </label>
+                  <input type="text" id="socialMedia" name="socialMedia" class="yh-input" placeholder="Instagram / Facebook / Website / YouTube URLs">
+                  <span class="yh-hint">Separate multiple links with commas.</span>
+                  <span class="yh-err" id="err-socialMedia"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 3: Organization Profile & Involvement (PDF Items 7, 8, 9 & 10) -->
+            <div class="yh-section-block" id="sec-profile">
+              <div class="yh-sec-title">
+                <div class="yh-sec-num">03</div>
+                <div>
+                  <h4>Organization Profile &amp; Type of Involvement</h4>
+                  <span class="yh-sec-desc">Official PDF items 7, 8, 9 &amp; 10</span>
+                </div>
+              </div>
+
+              <div class="yh-grid">
+                <div class="yh-field yh-field-full">
+                  <label class="yh-label" for="keywords">
+                    <span class="yh-qnum">7.</span> Keywords Related to Your Organization (Areas of Work) <span class="yh-req">*</span>
+                  </label>
+                  <input type="text" id="keywords" name="keywords" class="yh-input" placeholder="e.g. Yoga, Meditation, Ayurveda, Eco-Tourism, Organic Farming, Women Wellness, Spiritual Retreat" required>
+                  <span class="yh-err" id="err-keywords"></span>
+                </div>
+
+                <div class="yh-field yh-field-full">
+                  <label class="yh-label">
+                    <span class="yh-qnum">8.</span> Type of Involvement in Yogini Home Stay (Please tick &check; one) <span class="yh-req">*</span>
+                  </label>
+                  <div class="yh-radio-grid" id="involvementGroup">
+                    <label class="yh-radio-card" data-radio-card>
+                      <input type="radio" name="involvementType" value="A. New Yogini House (to be started fresh)" required>
+                      <div>
+                        <span class="yh-radio-letter">Option A</span>
+                        <span class="yh-radio-title">New Yogini House</span>
+                        <span class="yh-radio-sub">(to be started fresh)</span>
+                      </div>
+                    </label>
+
+                    <label class="yh-radio-card" data-radio-card>
+                      <input type="radio" name="involvementType" value="B. Renovated Own House">
+                      <div>
+                        <span class="yh-radio-letter">Option B</span>
+                        <span class="yh-radio-title">Renovated Own House</span>
+                        <span class="yh-radio-sub">Existing home adapted for wellness guests</span>
+                      </div>
+                    </label>
+
+                    <label class="yh-radio-card" data-radio-card>
+                      <input type="radio" name="involvementType" value="C. Already Running Home Stay">
+                      <div>
+                        <span class="yh-radio-letter">Option C</span>
+                        <span class="yh-radio-title">Already Running Home Stay</span>
+                        <span class="yh-radio-sub">Operational homestay joining the network</span>
+                      </div>
+                    </label>
+                  </div>
+                  <span class="yh-err" id="err-involvementType"></span>
+                </div>
+
+                <div class="yh-field yh-field-full">
+                  <label class="yh-label" for="aboutOrganization">
+                    <span class="yh-qnum">9.</span> A Few Words About Your Organization <span class="yh-req">*</span>
+                  </label>
+                  <textarea id="aboutOrganization" name="aboutOrganization" class="yh-textarea" placeholder="Briefly describe your background, organization, yoga/wellness experience, hospitality setting, and location highlights..." required></textarea>
+                  <span class="yh-err" id="err-aboutOrganization"></span>
+                </div>
+
+                <div class="yh-field yh-field-full">
+                  <label class="yh-label" for="whyJoining">
+                    <span class="yh-qnum">10.</span> Why Are You Joining the Yogini Home Stay Initiative? <span class="yh-req">*</span>
+                  </label>
+                  <textarea id="whyJoining" name="whyJoining" class="yh-textarea" placeholder="Share your vision, motivation, and how your homestay can support spiritual, yoga, and solo women travelers..." required></textarea>
+                  <span class="yh-err" id="err-whyJoining"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 4: Supporting Documents & Property Photographs (PDF Item 11) -->
+            <div class="yh-section-block" id="sec-docs">
+              <div class="yh-sec-title">
+                <div class="yh-sec-num">04</div>
+                <div>
+                  <h4>Supporting Documents &amp; Property Photographs</h4>
+                  <span class="yh-sec-desc">Official PDF item 11 — tick the attached ones &amp; upload your files (max 5 MB per file)</span>
+                </div>
+              </div>
+
+              <p class="yh-hint" style="margin-bottom:1rem; font-size:0.84rem;">
+                <strong>11. Please Submit the Following Documents (tick the attached ones):</strong> Uploading a file automatically checks its corresponding box.
+              </p>
+
+              <div class="yh-docs-list">
+                <!-- 11a: ID Proof -->
+                <div class="yh-doc-item" id="docCard-idProof">
+                  <div class="yh-doc-header">
+                    <label class="yh-doc-check">
+                      <input type="checkbox" id="chkIdProof" name="chkIdProof">
+                      <div>
+                        <span class="yh-doc-title">ID Proof (Aadhar / PAN / Passport) <span class="yh-req">*</span></span>
+                        <span class="yh-doc-meta">Accepted formats: PDF, JPG, PNG (Max 5 MB)</span>
+                      </div>
+                    </label>
+                  </div>
+                  <label class="yh-upload-drop" data-dropzone="idProof">
+                    <input type="file" id="fileIdProof" accept=".pdf,image/jpeg,image/png,image/webp">
+                    <div class="yh-upload-prompt">
+                      <span>📎</span>
+                      <span><strong>Click to upload</strong> or drag &amp; drop ID Proof</span>
+                    </div>
+                    <span class="yh-upload-btn">Choose File</span>
+                  </label>
+                  <div class="yh-file-list" id="listIdProof"></div>
+                  <span class="yh-err" id="err-idProof"></span>
+                </div>
+
+                <!-- 11b: Property Ownership Proof / Rental Agreement -->
+                <div class="yh-doc-item" id="docCard-ownershipProof">
+                  <div class="yh-doc-header">
+                    <label class="yh-doc-check">
+                      <input type="checkbox" id="chkOwnership" name="chkOwnership">
+                      <div>
+                        <span class="yh-doc-title">Property Ownership Proof / Rental Agreement <span class="yh-req">*</span></span>
+                        <span class="yh-doc-meta">Accepted formats: PDF, JPG, PNG (Max 5 MB)</span>
+                      </div>
+                    </label>
+                  </div>
+                  <label class="yh-upload-drop" data-dropzone="ownershipProof">
+                    <input type="file" id="fileOwnership" accept=".pdf,image/jpeg,image/png,image/webp">
+                    <div class="yh-upload-prompt">
+                      <span>🏠</span>
+                      <span><strong>Click to upload</strong> or drag &amp; drop Ownership Proof / Rental Agreement</span>
+                    </div>
+                    <span class="yh-upload-btn">Choose File</span>
+                  </label>
+                  <div class="yh-file-list" id="listOwnership"></div>
+                  <span class="yh-err" id="err-ownershipProof"></span>
+                </div>
+
+                <!-- 11c: Recent Photographs of Property (Interior & Exterior) -->
+                <div class="yh-doc-item" id="docCard-propertyPhotos">
+                  <div class="yh-doc-header">
+                    <label class="yh-doc-check">
+                      <input type="checkbox" id="chkPhotos" name="chkPhotos">
+                      <div>
+                        <span class="yh-doc-title">Recent Photographs of Property (Interior &amp; Exterior) <span class="yh-req">*</span></span>
+                        <span class="yh-doc-meta">Upload up to 6 clear photos (JPG, PNG, WEBP — Max 5 MB each)</span>
+                      </div>
+                    </label>
+                  </div>
+                  <label class="yh-upload-drop" data-dropzone="propertyPhotos">
+                    <input type="file" id="filePhotos" accept="image/jpeg,image/png,image/webp" multiple>
+                    <div class="yh-upload-prompt">
+                      <span>📸</span>
+                      <span><strong>Click to upload</strong> or drag &amp; drop Interior &amp; Exterior photos</span>
+                    </div>
+                    <span class="yh-upload-btn">Choose Photos</span>
+                  </label>
+                  <div class="yh-photo-preview-grid" id="photoPreviewGrid"></div>
+                  <span class="yh-err" id="err-propertyPhotos"></span>
+                </div>
+
+                <!-- 11d: Any other supporting documents -->
+                <div class="yh-doc-item" id="docCard-otherDoc">
+                  <div class="yh-doc-header">
+                    <label class="yh-doc-check">
+                      <input type="checkbox" id="chkOtherDoc" name="chkOtherDoc">
+                      <div>
+                        <span class="yh-doc-title">Any other supporting documents (please specify): <span class="yh-opt">(Optional)</span></span>
+                        <span class="yh-doc-meta">e.g. Homestay License, Yoga Certification, Tourism Registration (PDF, JPG, PNG — Max 5 MB)</span>
+                      </div>
+                    </label>
+                  </div>
+                  <div style="margin-top: 0.7rem;">
+                    <input type="text" id="otherDocSpecify" name="otherDocSpecify" class="yh-input" placeholder="Specify document name(s), if any...">
+                  </div>
+                  <label class="yh-upload-drop" data-dropzone="otherDoc">
+                    <input type="file" id="fileOtherDoc" accept=".pdf,image/jpeg,image/png,image/webp">
+                    <div class="yh-upload-prompt">
+                      <span>🗂️</span>
+                      <span><strong>Click to upload</strong> or drag &amp; drop additional document</span>
+                    </div>
+                    <span class="yh-upload-btn">Choose File</span>
+                  </label>
+                  <div class="yh-file-list" id="listOtherDoc"></div>
+                  <span class="yh-err" id="err-otherDoc"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 5: Remarks, Declaration & Signature -->
+            <div class="yh-section-block" id="sec-sign">
+              <div class="yh-sec-title">
+                <div class="yh-sec-num">05</div>
+                <div>
+                  <h4>Remarks, Declaration &amp; Signature</h4>
+                  <span class="yh-sec-desc">Official PDF final section — Remarks, Signature, Date &amp; Place</span>
+                </div>
+              </div>
+
+              <div class="yh-grid">
+                <div class="yh-field yh-field-full">
+                  <label class="yh-label" for="remarks">
+                    Remarks <span class="yh-opt">(if any)</span>
+                  </label>
+                  <textarea id="remarks" name="remarks" class="yh-textarea" style="min-height:84px;" placeholder="Share any additional information, room availability notes, nearest railway station/airport, or questions..."></textarea>
+                </div>
+
+                <!-- Signature Pad -->
+                <div class="yh-field yh-field-full">
+                  <label class="yh-label">
+                    Signature <span class="yh-req">*</span>
+                  </label>
+                  <div class="yh-sig-box">
+                    <div class="yh-sig-tabs">
+                      <div class="yh-sig-mode-group">
+                        <button type="button" class="yh-sig-tab active" id="sigModeDraw">✍️ Draw Signature</button>
+                        <button type="button" class="yh-sig-tab" id="sigModeType">⌨️ Type Full Name</button>
+                      </div>
+                      <button type="button" class="yh-sig-clear" id="sigClearBtn">Clear</button>
+                    </div>
+
+                    <div id="sigDrawPanel">
+                      <div class="yh-canvas-wrap">
+                        <canvas id="sigCanvas"></canvas>
+                        <span class="yh-canvas-hint">Sign above with mouse or finger</span>
+                      </div>
+                    </div>
+
+                    <div id="sigTypePanel" style="display:none;">
+                      <input type="text" id="sigTypedInput" class="yh-input" placeholder="Type your full name as your authorized digital signature">
+                      <div class="yh-sig-typed-preview" id="sigTypedPreview"></div>
+                    </div>
+                  </div>
+                  <span class="yh-err" id="err-signature"></span>
+                </div>
+
+                <div class="yh-field">
+                  <label class="yh-label" for="formDate">
+                    Date <span class="yh-req">*</span>
+                  </label>
+                  <input type="date" id="formDate" name="formDate" class="yh-input" required>
+                  <span class="yh-err" id="err-formDate"></span>
+                </div>
+
+                <div class="yh-field">
+                  <label class="yh-label" for="place">
+                    Place <span class="yh-req">*</span>
+                  </label>
+                  <input type="text" id="place" name="place" class="yh-input" placeholder="e.g. Gangtok / Kalimpong / Bhopal" required>
+                  <span class="yh-err" id="err-place"></span>
+                </div>
+              </div>
+
+              <!-- Declaration & Consent -->
+              <label class="yh-consent-box" for="declarationConsent">
+                <input type="checkbox" id="declarationConsent" name="declarationConsent" required>
+                <span>
+                  <strong>Declaration &amp; Consent:</strong> I hereby declare that all information and supporting documents submitted in this Yogini Home Stay &amp; Collaboration Form are true, accurate, and complete to the best of my knowledge. I agree that the Indian Yogini Association may securely store and review this application and contact me regarding the Yogini Homes initiative. <span class="yh-req">*</span>
+                </span>
+              </label>
+              <span class="yh-err" id="err-declarationConsent" style="display:block; margin-top:0.35rem;"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="yh-submit-bar">
+              <button type="submit" class="btn btn-maroon yh-submit-btn" id="yhSubmitBtn">
+                Submit Registration ➔
+              </button>
+              <p class="yh-submit-note">
+                🔒 Your registration details and uploaded documents are handled confidentially for review by the Indian Yogini Association verification team.
+              </p>
+            </div>
+          </form>
+
+          <!-- Confirmation Success Receipt -->
+          <div class="yh-success-card" id="yhSuccessCard">
+            <div class="yh-success-icon">✓</div>
+            <h3 style="font-size:1.85rem; margin-bottom:0.35rem;">Registration Submitted Successfully!</h3>
+            <p style="color:var(--forest); font-weight:700; margin-bottom:0.25rem;">Dhanyawad for joining the Yogini Homes community.</p>
+            <div class="yh-reg-id-pill" id="yhRegIdDisplay">YHOME-2027-XXXXXX</div>
+
+            <div class="yh-delivery-status synced" id="yhDeliveryStatus"></div>
+
+            <table class="yh-summary-table" id="yhSummaryTable">
+              <tbody></tbody>
+            </table>
+
+            <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem; margin-top:1.5rem;">
+              <button type="button" class="btn btn-maroon" onclick="window.print()">🖨️ Print / Save Receipt PDF</button>
+              <a href="yogini-homes-admin.html" class="btn btn-outline" style="color:var(--maroon); border-color:var(--maroon);">View in Admin Portal</a>
+              <button type="button" class="btn btn-gold" id="yhResetFormBtn">Submit Another Homestay</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Dedicated QR Code Section -->
+  <section class="section yh-qr-section" id="qr-code">
+    <div class="container">
+      <div class="yh-qr-card">
+        <div class="yh-qr-frame">
+          <div class="yh-qr-canvas-box" id="qrCodeBox">
+            <img src="assets/images/yogini-homes-qr.svg" alt="QR Code to open Yogini Homes Registration Page">
+          </div>
+          <div class="yh-qr-caption">Scan &bull; Register &bull; Partner</div>
+        </div>
+
+        <div class="yh-qr-info">
+          <span class="eyebrow" style="color:var(--gold-light);">DIRECT MOBILE ACCESS</span>
+          <h2>Scan to Register Your Homestay</h2>
+          <p>
+            Point your smartphone camera or any QR scanner at this code to open the <strong>Yogini Homes Registration Page</strong> directly on your mobile device. Download and print it for event banners, brochures, flyers, or WhatsApp sharing.
+          </p>
+
+          <div class="yh-qr-url-bar">
+            <span class="yh-qr-url-text" id="qrTargetUrlDisplay">https://minzor26.github.io/yogini-awards-2027/yogini-homes.html</span>
+            <button type="button" class="btn btn-gold" id="btnCopyQrUrl" style="padding:0.35rem 0.85rem; font-size:0.76rem;">📋 Copy Link</button>
+          </div>
+
+          <div class="yh-qr-actions">
+            <button type="button" class="btn btn-gold" id="btnDownloadQrPng">&darr; Download QR (PNG)</button>
+            <button type="button" class="btn btn-outline" id="btnDownloadQrSvg">&darr; Download SVG</button>
+            <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Print QR Flyer</button>
+          </div>
+
+          <details class="yh-qr-custom">
+            <summary>Customize QR target URL (for yoginiindia.com or custom domain)</summary>
+            <div class="yh-qr-custom-row">
+              <input type="url" id="qrCustomUrlInput" placeholder="https://yoginiindia.com/index.php/yogini-homes/">
+              <button type="button" class="btn btn-gold" id="btnUpdateQrUrl" style="padding:0.45rem 1rem; font-size:0.78rem;">Update QR</button>
+              <button type="button" class="btn btn-outline" id="btnUseCurrentUrl" style="padding:0.45rem 0.85rem; font-size:0.78rem;">Use Default</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support Helpline Strip -->
+  <section class="section bg-ivory" style="padding: 3rem 0;">
+    <div class="container">
+      <div class="yh-helpline">
+        <div>
+          <h3>Need Help With Your Homestay Registration?</h3>
+          <p>Reach out to the Indian Yogini Association — Yogini Homes coordination team for assistance.</p>
+        </div>
+        <div class="yh-contact-pills">
+          <a href="tel:+919479515766" class="btn btn-maroon" style="padding:0.55rem 1.15rem; font-size:0.84rem;">📞 +91 94795 15766</a>
+          <a href="https://wa.me/919479515766" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:0.55rem 1.15rem; font-size:0.84rem;">💬 WhatsApp</a>
+          <a href="tel:+917999339467" class="btn btn-outline" style="color:var(--maroon); border-color:var(--maroon); padding:0.55rem 1.15rem; font-size:0.84rem;">📞 +91 79993 39467</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Indian Yogini Association</h4>
+          <p style="font-size:0.84rem; opacity:0.8; margin-bottom:0.85rem;">
+            Yogini Homes (Yoginistays) — Healing Villages Initiative promoting safe, spiritual, and wellness-focused homestays across India.
+          </p>
+          <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+            <img src="assets/images/yogini-logo.png" alt="Indian Yogini Association" style="height:40px; background:#fff; padding:3px; border-radius:6px;">
+          </div>
+        </div>
+
+        <div>
+          <h4>Yogini Homes</h4>
+          <ul>
+            <li><a href="#overview">About Yogini Homes</a></li>
+            <li><a href="#criteria">Stay Home Criteria</a></li>
+            <li><a href="#homestay-form">Registration Form</a></li>
+            <li><a href="#qr-code">Scan QR Code</a></li>
+            <li><a href="assets/docs/Yogini-Home-Stay-form.pdf" target="_blank" rel="noopener noreferrer">Official PDF Form</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">7th Yogini Awards 2027</a></li>
+            <li><a href="yogini-homes-admin.html">Admin Dashboard</a></li>
+            <li><a href="https://yoginiindia.com/index.php/yogini-homes/" target="_blank" rel="noopener noreferrer">YoginiIndia Reference</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Yogini Homes Contacts</h4>
+          <ul class="contact-list">
+            <li>📞 <a href="tel:+919479515766">+91 94795 15766</a></li>
+            <li>📞 <a href="tel:+917999339467">+91 79993 39467</a></li>
+            <li>✉️ <a href="mailto:yoginilata68@gmail.com">yoginilata68@gmail.com</a></li>
+            <li>✉️ <a href="mailto:eduglifebpl@gmail.com">eduglifebpl@gmail.com</a></li>
+            <li>🌐 <a href="https://yoginiindia.com/" target="_blank" rel="noopener noreferrer">yoginiindia.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026–2027 Indian Yogini Association &bull; Yogini Homes Initiative.</span>
+        <span style="opacity:0.75;">Empowering Rural Hospitality &amp; Holistic Wellness</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/yogini-homes.js"></script>
+</body>
+</html>

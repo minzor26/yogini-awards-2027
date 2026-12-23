@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yogini Homes Admin Portal | Indian Yogini Association</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/images/yogini-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/yogini-homes.css">
+</head>
+<body>
+
+  <!-- Top Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-flex">
+      <span>🔒 Organizer Admin Dashboard &bull; Yogini Homes</span>
+      <span>Indian Yogini Association</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-flex">
+      <div class="nav-brand">
+        <a href="yogini-homes.html">
+          <img src="assets/images/yogini-logo.png" alt="Indian Yogini Association Logo" class="nav-logo-yogini">
+          <div>
+            <div class="nav-title">Yogini Homes Admin</div>
+            <div class="nav-sub">Registration Manager</div>
+          </div>
+        </a>
+      </div>
+      <div style="display:flex; gap:0.65rem; align-items:center;">
+        <a href="yogini-homes.html" class="btn btn-outline" style="padding:0.42rem 0.95rem; font-size:0.8rem;">&larr; Registration Page</a>
+        <a href="index.html" class="btn btn-gold" style="padding:0.42rem 0.95rem; font-size:0.8rem;">Main Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="yh-admin-wrap">
+    <div class="container">
+
+      <!-- Optional Live Sheet Connection Notice & Gate -->
+      <div class="yh-admin-gate" id="adminGate">
+        <img src="assets/images/yogini-logo.png" alt="Logo" style="width:60px; height:60px; margin:0 auto 0.75rem; object-fit:contain;">
+        <h2 style="font-size:1.55rem; margin-bottom:0.35rem;">Admin Portal Access</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1.25rem;">
+          View registrations stored locally in this browser, or connect to your live Google Sheets Web App URL using your organizer admin token.
+        </p>
+
+        <div style="text-align:left; display:flex; flex-direction:column; gap:0.85rem;">
+          <div class="yh-field">
+            <label class="yh-label" for="adminApiUrl">Google Apps Script Web App URL <span class="yh-opt">(optional for live sync)</span></label>
+            <input type="url" id="adminApiUrl" class="yh-input" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+          <div class="yh-field">
+            <label class="yh-label" for="adminToken">Organizer Admin Token <span class="yh-opt">(for live Google Sheet)</span></label>
+            <input type="password" id="adminToken" class="yh-input" placeholder="Enter your configured ADMIN_TOKEN">
+          </div>
+          <span class="yh-err" id="adminGateErr"></span>
+
+          <button type="button" class="btn btn-maroon" id="btnConnectLive" style="width:100%;">Connect Live Google Sheet</button>
+          <button type="button" class="btn btn-gold" id="btnOpenLocal" style="width:100%;">Open Local Browser Registry</button>
+        </div>
+
+        <p style="font-size:0.74rem; color:var(--text-muted); margin-top:1.1rem; line-height:1.45;">
+          Security note: Real access control for live records is enforced server-side inside <code>js/yogini-homes-gas.js</code> via <code>YH_CONFIG.ADMIN_TOKEN</code>.
+        </p>
+      </div>
+
+      <!-- Main Admin Dashboard Panel -->
+      <div id="adminPanel" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+          <div>
+            <span class="eyebrow">REGISTRATION MANAGEMENT</span>
+            <h1 style="font-size:clamp(1.65rem, 3vw, 2.2rem); margin:0;">Yogini Homes Applications</h1>
+            <p id="dataSourceLabel" style="font-size:0.84rem; color:var(--forest); font-weight:600; margin-top:0.2rem;"></p>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="btnRefresh" style="color:var(--maroon); border-color:var(--maroon); padding:0.5rem 1rem; font-size:0.82rem;">↻ Refresh</button>
+            <button type="button" class="btn btn-gold" id="btnExportCsv" style="padding:0.5rem 1rem; font-size:0.82rem;">&darr; Export CSV</button>
+            <button type="button" class="btn btn-outline" id="btnDisconnect" style="color:#6B5560; border-color:#d0c4b4; padding:0.5rem 1rem; font-size:0.82rem;">Switch Source</button>
+          </div>
+        </div>
+
+        <!-- KPI Stats -->
+        <div class="yh-kpi-grid">
+          <div class="yh-kpi-card">
+            <div class="yh-kpi-label">Total Applications</div>
+            <div class="yh-kpi-value" id="kpiTotal">0</div>
+          </div>
+          <div class="yh-kpi-card gold">
+            <div class="yh-kpi-label">Pending Review</div>
+            <div class="yh-kpi-value" id="kpiPending">0</div>
+          </div>
+          <div class="yh-kpi-card green">
+            <div class="yh-kpi-label">Approved</div>
+            <div class="yh-kpi-value" id="kpiApproved">0</div>
+          </div>
+          <div class="yh-kpi-card forest">
+            <div class="yh-kpi-label">Already Running Stays</div>
+            <div class="yh-kpi-value" id="kpiRunning">0</div>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="yh-toolbar">
+          <div class="yh-toolbar-left">
+            <input type="search" id="searchInput" class="yh-input" placeholder="Search name, ID, email, phone, place or pincode..." style="max-width:340px;">
+            <select id="filterStatus" class="yh-select" style="max-width:190px;">
+              <option value="">All Statuses</option>
+              <option value="Pending Review">Pending Review</option>
+              <option value="Under Verification">Under Verification</option>
+              <option value="Approved">Approved</option>
+              <option value="Needs Clarification">Needs Clarification</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <select id="filterType" class="yh-select" style="max-width:240px;">
+              <option value="">All Involvement Types</option>
+              <option value="A.">Option A — New Yogini House</option>
+              <option value="B.">Option B — Renovated Own House</option>
+              <option value="C.">Option C — Already Running Stay</option>
+            </select>
+          </div>
+          <span id="resultCount" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">0 records</span>
+        </div>
+
+        <!-- Applications Table -->
+        <div class="yh-table-wrap">
+          <table class="yh-table">
+            <thead>
+              <tr>
+                <th>Reg ID</th>
+                <th>Applicant / Organization</th>
+                <th>Contact</th>
+                <th>Location</th>
+                <th>Involvement Type</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="yh-modal-overlay" id="detailModal">
+    <div class="yh-modal">
+      <div class="yh-modal-head">
+        <h3 id="modalTitle">Application Details</h3>
+        <button type="button" id="closeModalBtn" style="background:none; color:#fff; font-size:1.6rem; cursor:pointer; line-height:1;">&times;</button>
+      </div>
+      <div class="yh-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'yogini_homes_registrations';
+    let mode = 'local'; // 'local' | 'live'
+    let liveUrl = '';
+    let liveToken = '';
+    let allRecords = [];
+
+    const gate = document.getElementById('adminGate');
+    const panel = document.getElementById('adminPanel');
+    const gateErr = document.getElementById('adminGateErr');
+    const sourceLabel = document.getElementById('dataSourceLabel');
+    const tbody = document.getElementById('adminTableBody');
+    const modal = document.getElementById('detailModal');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Normalize both local payload shape and live Sheet row shape
+    function normalize(rec) {
+      if (rec['Registration ID']) {
+        return {
+          registrationId: rec['Registration ID'],
+          submittedIst: rec['Submitted At (IST)'],
+          status: rec['Status'] || 'Pending Review',
+          applicantName: rec['1. Name of Person / Organization'] || '',
+          registrationNumber: rec['2. IYA RN / Organization RN'] || '',
+          address: rec['3. Address'] || '',
+          pincode: rec['3b. Pincode'] || '',
+          contactNumber: rec['4. Contact Number'] || '',
+          email: rec['5. Email ID'] || '',
+          socialMedia: rec['6. Social Media Links'] || '',
+          keywords: rec['7. Keywords (Areas of Work)'] || '',
+          involvementType: rec['8. Type of Involvement'] || '',
+          aboutOrganization: rec['9. About Organization'] || '',
+          whyJoining: rec['10. Why Joining Yogini Home Stay'] || '',
+          docsLinks: {
+            idProof: rec['11a. ID Proof Drive Link'] || '',
+            ownershipProof: rec['11b. Ownership Proof Drive Link'] || '',
+            propertyPhotos: rec['11c. Property Photos Drive Links'] || '',
+            otherDoc: rec['11d. Other Docs Drive Link'] || '',
+            otherSpecify: rec['11d. Other Docs Specified'] || '',
+            folder: rec['Drive Folder URL'] || ''
+          },
+          remarks: rec['Remarks'] || '',
+          signatureType: rec['Signature Type'] || '',
+          signatureValue: rec['Signature Value / Drive Link'] || '',
+          formDate: rec['Form Date'] || '',
+          place: rec['Place'] || '',
+          adminNotes: rec['Admin Notes'] || '',
+          raw: rec
+        };
+      }
+      return {
+        registrationId: rec.registrationId || '',
+        submittedIst: rec.submittedIst || rec.timestamp || '',
+        status: rec.status || 'Pending Review',
+        applicantName: rec.applicantName || '',
+        registrationNumber: rec.registrationNumber || '',
+        address: rec.address || '',
+        pincode: rec.pincode || '',
+        contactNumber: rec.contactNumber || '',
+        email: rec.email || '',
+        socialMedia: rec.socialMedia || '',
+        keywords: rec.keywords || '',
+        involvementType: rec.involvementType || '',
+        aboutOrganization: rec.aboutOrganization || '',
+        whyJoining: rec.whyJoining || '',
+        fileSummary: rec.fileSummary || {},
+        otherDocSpecify: rec.otherDocSpecify || '',
+        remarks: rec.remarks || '',
+        signatureType: rec.signatureType || '',
+        signatureValue: rec.signaturePreview || rec.signatureText || '',
+        formDate: rec.formDate || '',
+        place: rec.place || '',
+        adminNotes: rec.adminNotes || '',
+        raw: rec
+      };
+    }
+
+    function statusClass(st) {
+      const s = String(st || '').toLowerCase();
+      if (s.includes('approved')) return 'st-approved';
+      if (s.includes('verification')) return 'st-verifying';
+      if (s.includes('clarification')) return 'st-clarification';
+      if (s.includes('rejected')) return 'st-rejected';
+      return 'st-pending';
+    }
+
+    function updateKPIs(list) {
+      document.getElementById('kpiTotal').textContent = list.length;
+      document.getElementById('kpiPending').textContent = list.filter((r) => /pending/i.test(r.status)).length;
+      document.getElementById('kpiApproved').textContent = list.filter((r) => /approved/i.test(r.status)).length;
+      document.getElementById('kpiRunning').textContent = list.filter((r) => String(r.involvementType).startsWith('C.')).length;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const fStatus = document.getElementById('filterStatus').value;
+      const fType = document.getElementById('filterType').value;
+
+      const filtered = allRecords.filter((r) => {
+        if (fStatus && r.status !== fStatus) return false;
+        if (fType && !String(r.involvementType).startsWith(fType)) return false;
+        if (q) {
+          const hay = [r.registrationId, r.applicantName, r.email, r.contactNumber, r.place, r.pincode, r.keywords].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('resultCount').textContent = `${filtered.length} record${filtered.length === 1 ? '' : 's'}`;
+      updateKPIs(allRecords);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2.5rem; color:var(--text-muted);">No homestay registrations found. Submit the form on <a href="yogini-homes.html#homestay-form" style="color:var(--maroon); text-decoration:underline; font-weight:700;">Yogini Homes Registration Page</a> to see entries here.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, i) => `
+        <tr>
+          <td><code style="font-weight:700; color:var(--maroon);">${esc(r.registrationId)}</code></td>
+          <td><strong>${esc(r.applicantName)}</strong><div style="font-size:0.74rem; color:var(--text-muted);">${esc(r.registrationNumber || 'No RN')}</div></td>
+          <td>${esc(r.contactNumber)}<div style="font-size:0.74rem; color:var(--text-muted);">${esc(r.email)}</div></td>
+          <td>${esc(r.place)}<div style="font-size:0.74rem; color:var(--text-muted);">PIN: ${esc(r.pincode)}</div></td>
+          <td style="max-width:190px; font-size:0.8rem;">${esc(r.involvementType)}</td>
+          <td style="font-size:0.8rem; white-space:nowrap;">${esc(r.formDate || r.submittedIst)}</td>
+          <td><span class="yh-status-badge ${statusClass(r.status)}">${esc(r.status)}</span></td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-maroon" style="padding:0.32rem 0.7rem; font-size:0.75rem;" onclick="openDetail('${esc(r.registrationId)}')">Review</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.openDetail = function (regId) {
+      const r = allRecords.find((item) => item.registrationId === regId);
+      if (!r) return;
+      modalTitle.textContent = `${r.registrationId} — ${r.applicantName}`;
+
+      let docsHtml = '';
+      if (r.docsLinks) {
+        const photos = String(r.docsLinks.propertyPhotos || '').split('\n').filter(Boolean);
+        docsHtml = `
+          <div>ID Proof: ${r.docsLinks.idProof ? `<a href="${esc(r.docsLinks.idProof)}" target="_blank" style="color:var(--maroon);text-decoration:underline;">Open Drive File</a>` : 'Not attached'}</div>
+          <div>Ownership / Rental: ${r.docsLinks.ownershipProof ? `<a href="${esc(r.docsLinks.ownershipProof)}" target="_blank" style="color:var(--maroon);text-decoration:underline;">Open Drive File</a>` : 'Not attached'}</div>
+          <div>Property Photos: ${photos.length ? photos.map((u, idx) => `<a href="${esc(u)}" target="_blank" style="color:var(--maroon);text-decoration:underline;margin-right:8px;">Photo ${idx + 1}</a>`).join('') : 'None'}</div>
+          <div>Other Docs (${esc(r.docsLinks.otherSpecify || 'N/A')}): ${r.docsLinks.otherDoc ? `<a href="${esc(r.docsLinks.otherDoc)}" target="_blank" style="color:var(--maroon);text-decoration:underline;">Open Drive File</a>` : 'None'}</div>
+          ${r.docsLinks.folder ? `<div style="margin-top:6px;"><a href="${esc(r.docsLinks.folder)}" target="_blank" class="btn btn-gold" style="padding:0.35rem 0.85rem;font-size:0.76rem;">Open Full Drive Folder</a></div>` : ''}
+        `;
+      } else if (r.fileSummary) {
+        docsHtml = `
+          <div>ID Proof: ${esc(r.fileSummary.idProof || 'Not attached')}</div>
+          <div>Ownership / Rental: ${esc(r.fileSummary.ownershipProof || 'Not attached')}</div>
+          <div>Property Photos: ${esc((r.fileSummary.propertyPhotos || []).join(', ') || 'None')}</div>
+          <div>Other Docs (${esc(r.otherDocSpecify || 'N/A')}): ${esc(r.fileSummary.otherDoc || 'None')}</div>
+          <div style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">Connect live Google Apps Script Web App URL to store &amp; open uploaded file links in Google Drive.</div>
+        `;
+      }
+
+      const sigHtml = (String(r.signatureValue).startsWith('data:image/'))
+        ? `<img src="${r.signatureValue}" alt="Applicant Signature" style="max-height:80px; border:1px solid var(--border); padding:4px; background:#fff;">`
+        : (String(r.signatureValue).startsWith('https://')
+            ? `<a href="${esc(r.signatureValue)}" target="_blank" style="color:var(--maroon);text-decoration:underline;">View Signature Image in Drive</a>`
+            : `<span style="font-family:Georgia,serif; font-style:italic;">${esc(r.signatureValue)}</span>`);
+
+      modalBody.innerHTML = `
+        <table class="yh-summary-table" style="margin-top:0; max-width:100%;">
+          <tbody>
+            <tr><th>1. Applicant / Organization</th><td>${esc(r.applicantName)}</td></tr>
+            <tr><th>2. IYA RN / Organization RN</th><td>${esc(r.registrationNumber || 'N/A')}</td></tr>
+            <tr><th>3. Address &amp; Pincode</th><td>${esc(r.address)}<br><strong>PIN:</strong> ${esc(r.pincode)}</td></tr>
+            <tr><th>4. Contact Number</th><td>${esc(r.contactNumber)}</td></tr>
+            <tr><th>5. Email ID</th><td>${esc(r.email)}</td></tr>
+            <tr><th>6. Social Media Links</th><td>${esc(r.socialMedia || '—')}</td></tr>
+            <tr><th>7. Keywords (Areas of Work)</th><td>${esc(r.keywords)}</td></tr>
+            <tr><th>8. Type of Involvement</th><td><strong>${esc(r.involvementType)}</strong></td></tr>
+            <tr><th>9. About Organization</th><td>${esc(r.aboutOrganization)}</td></tr>
+            <tr><th>10. Why Joining Yogini Home Stay</th><td>${esc(r.whyJoining)}</td></tr>
+            <tr><th>11. Submitted Documents</th><td>${docsHtml}</td></tr>
+            <tr><th>Remarks</th><td>${esc(r.remarks || '—')}</td></tr>
+            <tr><th>Signature / Date / Place</th><td>${sigHtml}<br><small>${esc(r.formDate)} &bull; ${esc(r.place)}</small></td></tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:1.25rem; background:var(--ivory); border:1.5px solid var(--gold); border-radius:12px; padding:1rem 1.2rem;">
+          <h4 style="font-size:0.95rem; margin-bottom:0.65rem;">Update Application Status</h4>
+          <div class="yh-grid">
+            <div class="yh-field">
+              <label class="yh-label" for="modalStatusSelect">Status</label>
+              <select id="modalStatusSelect" class="yh-select">
+                ${['Pending Review', 'Under Verification', 'Approved', 'Needs Clarification', 'Rejected'].map((s) => `<option value="${s}" ${r.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+            <div class="yh-field">
+              <label class="yh-label" for="modalNotesInput">Admin Notes</label>
+              <input type="text" id="modalNotesInput" class="yh-input" value="${esc(r.adminNotes || '')}" placeholder="Internal verification note...">
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.9rem;">
+            <button type="button" class="btn btn-maroon" style="padding:0.45rem 1.1rem; font-size:0.82rem;" onclick="saveStatus('${esc(r.registrationId)}')">Save Status</button>
+            <button type="button" class="btn btn-gold" style="padding:0.45rem 1.1rem; font-size:0.82rem;" onclick="window.print()">🖨️ Print</button>
+            ${mode === 'local' ? `<button type="button" class="btn btn-outline" style="color:#c62828; border-color:#c62828; padding:0.45rem 1rem; font-size:0.82rem;" onclick="deleteLocal('${esc(r.registrationId)}')">Delete Entry</button>` : ''}
+          </div>
+        </div>
+      `;
+      modal.classList.add('open');
+    };
+
+    window.saveStatus = async function (regId) {
+      const newStatus = document.getElementById('modalStatusSelect').value;
+      const adminNotes = document.getElementById('modalNotesInput').value.trim();
+
+      if (mode === 'live') {
+        try {
+          const resp = await fetch(liveUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'updateStatus', token: liveToken, registrationId: regId, newStatus, adminNotes })
+          });
+          const data = await resp.json();
+          if (data.status !== 'success') {
+            alert(data.message || 'Could not update status.');
+            return;
+          }
+        } catch (err) {
+          alert('Error updating live Google Sheet: ' + err.message);
+          return;
+        }
+      } else {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        const idx = stored.findIndex((item) => item.registrationId === regId);
+        if (idx >= 0) {
+          stored[idx].status = newStatus;
+          stored[idx].adminNotes = adminNotes;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+        }
+      }
+
+      const localRec = allRecords.find((item) => item.registrationId === regId);
+      if (localRec) {
+        localRec.status = newStatus;
+        localRec.adminNotes = adminNotes;
+      }
+      renderTable();
+      modal.classList.remove('open');
+    };
+
+    window.deleteLocal = function (regId) {
+      if (!confirm('Delete this local registration record?')) return;
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').filter((item) => item.registrationId !== regId);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+      allRecords = allRecords.filter((item) => item.registrationId !== regId);
+      renderTable();
+      modal.classList.remove('open');
+    };
+
+    async function loadLocal() {
+      mode = 'local';
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      allRecords = stored.map(normalize);
+      sourceLabel.textContent = 'Source: Local Browser Registry (instant preview — connect live Google Sheet for multi-device sync)';
+      gate.style.display = 'none';
+      panel.style.display = 'block';
+      renderTable();
+    }
+
+    async function loadLive() {
+      const url = document.getElementById('adminApiUrl').value.trim();
+      const token = document.getElementById('adminToken').value.trim();
+      if (!/^https:\/\/script\.google\.com\/macros\/s\//.test(url)) {
+        gateErr.textContent = 'Please enter a valid Google Apps Script Web App URL.';
+        return;
+      }
+      if (!token) {
+        gateErr.textContent = 'Please enter your configured Organizer Admin Token.';
+        return;
+      }
+      gateErr.textContent = 'Connecting...';
+      try {
+        const resp = await fetch(`${url}?action=list&token=${encodeURIComponent(token)}`);
+        const data = await resp.json();
+        if (data.status !== 'success') {
+          gateErr.textContent = data.message || 'Authentication failed.';
+          return;
+        }
+        mode = 'live';
+        liveUrl = url;
+        liveToken = token;
+        allRecords = (data.records || []).map(normalize);
+        sourceLabel.textContent = `Source: Live Google Sheets Database (${allRecords.length} records synced)`;
+        gateErr.textContent = '';
+        gate.style.display = 'none';
+        panel.style.display = 'block';
+        renderTable();
+      } catch (err) {
+        gateErr.textContent = 'Connection error: ' + err.message;
+      }
+    }
+
+    document.getElementById('btnOpenLocal').addEventListener('click', loadLocal);
+    document.getElementById('btnConnectLive').addEventListener('click', loadLive);
+    document.getElementById('btnRefresh').addEventListener('click', () => (mode === 'live' ? loadLive() : loadLocal()));
+    document.getElementById('btnDisconnect').addEventListener('click', () => {
+      panel.style.display = 'none';
+      gate.style.display = 'block';
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    ['searchInput', 'filterStatus', 'filterType'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderTable);
+      document.getElementById(id).addEventListener('change', renderTable);
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      if (allRecords.length === 0) {
+        alert('No records to export.');
+        return;
+      }
+      const cols = ['Registration ID', 'Status', 'Applicant / Organization', 'IYA RN / Org RN', 'Address', 'Pincode', 'Contact Number', 'Email', 'Social Media', 'Keywords', 'Involvement Type', 'About Organization', 'Why Joining', 'Remarks', 'Date', 'Place', 'Admin Notes'];
+      const csvCell = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+      const lines = [cols.map(csvCell).join(',')];
+      allRecords.forEach((r) => {
+        lines.push([
+          r.registrationId, r.status, r.applicantName, r.registrationNumber,
+          r.address, r.pincode, r.contactNumber, r.email, r.socialMedia,
+          r.keywords, r.involvementType, r.aboutOrganization, r.whyJoining,
+          r.remarks, r.formDate, r.place, r.adminNotes
+        ].map(csvCell).join(','));
+      });
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `yogini-homes-registrations-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  </script>
+</body>
+</html>
