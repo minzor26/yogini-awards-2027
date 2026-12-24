@@ -1,8 +1,8 @@
 // Yogini Homes — Homestay Registration Page Controller
 // Indian Yogini Association (based directly on official Yogini-Home-Stay-form.pdf)
 
-// Paste your deployed Google Apps Script Web App URL (from js/yogini-homes-gas.js) here:
-window.YOGINI_HOMES_WEBHOOK_URL = window.YOGINI_HOMES_WEBHOOK_URL || '';
+// Deployed Google Apps Script Web App URL (dedicated Yogini Homes Google Sheet):
+window.YOGINI_HOMES_WEBHOOK_URL = window.YOGINI_HOMES_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbzuMzOB9D4NHLaervkssSpiNVmHJyZJaxwMME3f4hziQmtiHIKTqnVOhcoVi8QL8cPo/exec';
 
 // Default canonical registration page URL for the QR code:
 const DEFAULT_QR_URL = (function () {
