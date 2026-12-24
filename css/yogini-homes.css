@@ -1452,3 +1452,177 @@
     color: #000 !important;
   }
 }
+
+/* Mobile Horizontal-Overflow Prevention for Yogini Homes & Admin */
+.yh-hero,
+.yh-intro-section,
+.yh-form-section,
+.yh-qr-section,
+.yh-admin-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.yh-hero-inner,
+.yh-intro-grid > *,
+.yh-form-card,
+.yh-form-body,
+.yh-section-block,
+.yh-grid > *,
+.yh-field,
+.yh-doc-item,
+.yh-doc-header,
+.yh-upload-drop,
+.yh-file-chip,
+.yh-file-chip-info,
+.yh-qr-card,
+.yh-qr-info,
+.yh-qr-url-bar,
+.yh-qr-custom-row,
+.yh-helpline,
+.yh-toolbar,
+.yh-toolbar-left,
+.yh-admin-gate {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.yh-qr-url-text,
+.yh-summary-table td,
+.yh-summary-table th,
+.yh-delivery-status code,
+.yh-reg-id-pill {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.yh-summary-table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.yh-summary-table tbody {
+  display: table;
+  width: 100%;
+}
+
+@media (max-width: 680px) {
+  .yh-hero-actions .btn,
+  .yh-qr-actions .btn,
+  .yh-contact-pills .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  .yh-hero-pills {
+    gap: 0.45rem;
+  }
+  .yh-hero-pill {
+    font-size: 0.76rem;
+    padding: 0.35rem 0.75rem;
+  }
+  .yh-qr-frame {
+    width: 100%;
+    max-width: 260px;
+    padding: 0.85rem;
+  }
+  .yh-qr-canvas-box {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+  .yh-qr-custom-row input {
+    min-width: 0 !important;
+    width: 100%;
+  }
+  .yh-qr-custom-row .btn {
+    flex: 1;
+  }
+  .yh-pdf-bar {
+    padding: 0.9rem 1rem;
+  }
+  .yh-pdf-bar .btn {
+    width: 100%;
+  }
+  .yh-helpline {
+    padding: 1.25rem 1rem;
+  }
+  .yh-contact-pills {
+    width: 100%;
+  }
+  .yh-upload-drop {
+    padding: 0.7rem 0.8rem;
+  }
+  .yh-file-chip {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .yh-file-name {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .yh-sig-tabs {
+    align-items: stretch;
+  }
+  .yh-sig-mode-group {
+    width: 100%;
+    display: flex;
+  }
+  .yh-sig-tab {
+    flex: 1;
+    text-align: center;
+    padding: 0.35rem 0.5rem;
+  }
+  .yh-submit-btn {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.96rem;
+  }
+  .yh-success-card {
+    padding: 1.5rem 0.85rem;
+  }
+  .yh-admin-gate {
+    margin: 1.5rem auto;
+    padding: 1.5rem 1.15rem;
+  }
+  .yh-toolbar-left {
+    min-width: 0 !important;
+    width: 100%;
+    flex-direction: column;
+  }
+  .yh-toolbar-left .yh-input,
+  .yh-toolbar-left .yh-select {
+    max-width: 100% !important;
+    width: 100%;
+  }
+  .yh-admin-header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem !important;
+  }
+  .yh-admin-header-actions .btn {
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.72rem !important;
+  }
+  .yh-modal-body {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .yh-admin-header-actions .btn {
+    padding: 0.3rem 0.55rem !important;
+    font-size: 0.68rem !important;
+  }
+  .yh-qr-url-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .yh-qr-url-bar .btn {
+    width: 100%;
+  }
+}
+
