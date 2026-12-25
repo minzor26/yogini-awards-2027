@@ -4,16 +4,15 @@
 // Deployed Google Apps Script Web App URL (dedicated Yogini Homes Google Sheet):
 window.YOGINI_HOMES_WEBHOOK_URL = window.YOGINI_HOMES_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbzuMzOB9D4NHLaervkssSpiNVmHJyZJaxwMME3f4hziQmtiHIKTqnVOhcoVi8QL8cPo/exec';
 
-// Default canonical registration page URL for the QR code:
+// Default canonical registration FORM URL for the QR code:
 const DEFAULT_QR_URL = (function () {
   if (typeof window !== 'undefined' && /^https?:\/\//i.test(window.location.href)) {
-    // Strip hash/query so the QR always lands cleanly on the registration page
     const clean = window.location.href.split('#')[0].split('?')[0];
     if (clean.indexOf('localhost') === -1 && clean.indexOf('127.0.0.1') === -1) {
-      return clean;
+      return clean + '#homestay-form';
     }
   }
-  return 'https://minzor26.github.io/yogini-awards-2027/yogini-homes.html';
+  return 'https://yogini-awards-2027.vercel.app/yogini-homes.html#homestay-form';
 })();
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -748,7 +747,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function buildQrSvg(url) {
     if (typeof window.qrcode !== 'function') return '';
-    const qr = window.qrcode(0, 'H');
+    const qr = window.qrcode(0, 'M');
     qr.addData(url);
     qr.make();
     const modules = qr.getModuleCount();
@@ -761,11 +760,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (qr.isDark(r, c)) {
           const x = (c + quiet) * cell;
           const y = (r + quiet) * cell;
-          rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="#5e0029"/>`;
+          rects += `<rect x="${x}" y="${y}" width="${cell + 0.1}" height="${cell + 0.1}" fill="#000000"/>`;
         }
       }
     }
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${total}" height="${total}" viewBox="0 0 ${total} ${total}" role="img" aria-label="QR Code for Yogini Homes Registration">\n  <rect width="${total}" height="${total}" fill="#FFFFFF"/>\n  ${rects}\n</svg>`;
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${total}" height="${total}" viewBox="0 0 ${total} ${total}" role="img" aria-label="QR Code for Yogini Homes Registration Form">\n  <rect width="${total}" height="${total}" fill="#FFFFFF"/>\n  ${rects}\n</svg>`;
   }
 
   function renderQr(url) {
